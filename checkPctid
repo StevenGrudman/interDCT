@@ -1,0 +1,165 @@
+#! /usr/bin/perl
+
+($#ARGV > -1) || die "usage: checkPctid <clustalw pairwise alignment file>";
+
+my $precision = 3; # number of decimal places to print
+
+$fractId = getIdFraction("$ARGV[0]");
+#$fractId *= 100;
+$fractId = formatNumber($fractId);
+#print "fraction id is $fractId\n";
+print "$fractId\n";
+
+
+
+sub getIdFraction{
+
+  open IN3, $_[0] or die "can't open $_[0]";
+
+  my $residuesPerLine = 60; # from the clustalw output format
+  my $line = <IN3>;
+  my $firstSeq = "";
+  my $secondSeq = "";
+  my $matchLine = ""; # line that indicates matching positions
+  my $offset = 0; # position in the line where sequences are aligned (ids are right-most)
+
+  <IN3>; 
+  while($line = <IN3>){
+    $line = <IN3>;
+    chomp($line);
+    if(!$firstSeq){
+      $residuesPerLine = findResiduesPerLine($line); # in case clustalw output format has changed (e.g., new version of clustalw)
+      $offset = length($line) - $residuesPerLine;
+    }
+    $firstSeq .= substr($line, $offset, $residuesPerLine);
+    $line = <IN3>;
+    chomp($line);
+    $secondSeq .= substr($line, $offset, $residuesPerLine);
+    $line = <IN3>;
+    chomp($line);
+    $matchLine .= substr($line, $offset, $residuesPerLine);
+  }
+
+  $queryLengthFir = getQueryLength($firstSeq);
+  $queryLengthSec = getQueryLength($secondSeq);
+  $queryLength = $queryLengthFir;
+  if ($queryLengthSec < $queryLength) {
+  	  $queryLength = $queryLengthSec;
+  }
+  
+#  my $firstResFirst = findFirstResidue($firstSeq); # position of first residue in alignment
+#  my $firstResSecond = findFirstResidue($secondSeq);
+#  my $lastResFirst = findLastResidue($firstSeq);
+#  my $lastResSecond = findLastResidue($secondSeq);
+
+#  my $startAlignment = larger($firstResFirst, $firstResSecond);
+#  my $endAlignment = smaller($lastResFirst, $lastResSecond);
+#  my $alignLength = $endAlignment - $startAlignment + 1;
+  my $numberOfIdentities = findIdentities($matchLine);
+#  my $pctidGapped = $numberOfIdentities/$alignLength;
+#  my $pctidUngapped = findPctId($firstSeq, $secondSeq, $numberOfIdentities);
+  my $result = $numberOfIdentities/$queryLength;
+
+  return $result;
+}
+
+
+sub findFirstResidue{
+  my $result = 0;
+  while(substr($_[0], $result, 1) eq "-"){
+    $result++;
+  }
+  return $result;
+}
+
+sub findLastResidue{
+  my $result = length($_[0]) -1;
+  while(substr($_[0], $result, 1) eq "-"){
+    $result--;
+  }
+  if($result < 0){ $result = 0;} # will only happen if sequence is empty or has no amino acids
+  return $result;
+}
+
+sub smaller{
+  my $result = $_[0];
+  if($_[1] < $result){
+    $result = $_[1];
+  }
+  return $result;
+}
+
+sub larger{
+  my $result = $_[0];
+  if($_[1] > $result){
+    $result = $_[1];
+  }
+  return $result;
+}
+
+sub findIdentities{
+  my $initialLength = length($_[0]);
+  $_[0] =~ s/\*//g;
+  my $finalLength = length($_[0]);
+  return ($initialLength - $finalLength);
+}
+
+sub findPctId{
+  my ($first, $second, $ids) = @_;
+  my $result = 0;
+  $first =~ s/-//g;
+  $second =~ s/-//g;
+  if(length($first) > length($second)){
+    $result = $ids/(length($second));
+  }
+  else{
+    $result = $ids/(length($first));
+  }
+  return $result;
+}
+
+sub modifyId{
+  my $targetFile = $_[0];
+  open FILE, $targetFile or die "can't open $targetFile (in modifyId)";
+  my $seq = "";
+   
+  my $line = <FILE>; # this is the description line
+  $seq = ">" . "a" . substr($line, 2, length($line) - 2); # modify id (by prepending an "a" to it)
+  while($line = <FILE>){
+    $seq .= $line;
+  }
+ 
+  close FILE;
+  system "echo \"$seq\" > $targetFile";
+}
+
+sub getQueryLength{
+  my ($seq) = @_;
+  $seq =~ s/-//g;
+  my $seqLength = length($seq);
+  return $seqLength;
+}
+ 
+sub findResiduesPerLine{
+  my @fields = split(/\s+/, $_[0]);
+  my $result = length($fields[1]);
+  return $result;
+}
+
+
+sub formatNumber{
+  my ($int, $dec) = split(/\./, $_[0]);
+  my $thirdDec = substr($dec, $precision, 1);
+  $dec = substr($dec, 0, $precision);
+  if($thirdDec >= 5){ $dec++; } # round up
+  if(length($dec) > $precision){ # because of rounding-up, the integer part was pushed one up
+    $dec = "00";
+    $int++;
+  }
+  for(my $i = length($dec); $i < $precision; $i++){
+    $dec = $dec . "0";
+  }  
+  my $result = $int . "." . $dec;
+  return $result;
+}
+

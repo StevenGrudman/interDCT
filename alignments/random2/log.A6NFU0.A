@@ -1,0 +1,282 @@
+
+                         MODELLER 10.2, 2021/11/15, r12267
+
+     PROTEIN STRUCTURE MODELLING BY SATISFACTION OF SPATIAL RESTRAINTS
+
+
+                     Copyright(c) 1989-2021 Andrej Sali
+                            All Rights Reserved
+
+                             Written by A. Sali
+                               with help from
+              B. Webb, M.S. Madhusudhan, M-Y. Shen, G.Q. Dong,
+          M.A. Marti-Renom, N. Eswar, F. Alber, M. Topf, B. Oliva,
+             A. Fiser, R. Sanchez, B. Yerkovich, A. Badretdinov,
+                     F. Melo, J.P. Overington, E. Feyfant
+                 University of California, San Francisco, USA
+                    Rockefeller University, New York, USA
+                      Harvard University, Cambridge, USA
+                   Imperial Cancer Research Fund, London, UK
+              Birkbeck College, University of London, London, UK
+
+
+Kind, OS, HostName, Kernel, Processor: 4, Linux pamir 5.14.0-1050-oem x86_64
+Date and time of compilation         : 2021/11/15 19:26:09
+MODELLER executable type             : x86_64-intel8
+Job starting time (YY/MM/DD HH:MM:SS): 2023/03/28 17:45:48
+
+environ____W> The class 'environ' is deprecated; use 'Environ' instead
+openf___224_> Open           $(LIB)/restyp.lib
+openf___224_> Open           ${MODINSTALL10v2}/modlib/resgrp.lib
+rdresgr_266_> Number of residue groups:        2
+openf___224_> Open           ${MODINSTALL10v2}/modlib/sstruc.lib
+
+Dynamically allocated memory at   amaxlibraries [B,KiB,MiB]:       191566     187.076     0.183
+
+Dynamically allocated memory at   amaxlibraries [B,KiB,MiB]:       192094     187.592     0.183
+openf___224_> Open           ${MODINSTALL10v2}/modlib/resdih.lib
+
+Dynamically allocated memory at   amaxlibraries [B,KiB,MiB]:       240694     235.053     0.230
+rdrdih__263_> Number of dihedral angle types         :        9
+              Maximal number of dihedral angle optima:        3
+              Dihedral angle names                   :  Alph Phi Psi Omeg chi1 chi2 chi3 chi4 chi5
+openf___224_> Open           ${MODINSTALL10v2}/modlib/radii.lib
+
+Dynamically allocated memory at   amaxlibraries [B,KiB,MiB]:       253994     248.041     0.242
+openf___224_> Open           ${MODINSTALL10v2}/modlib/af_mnchdef.lib
+rdwilmo_274_> Mainchain residue conformation classes:  APBLE
+openf___224_> Open           ${MODINSTALL10v2}/modlib/mnch.lib
+rdclass_257_> Number of classes:        5
+openf___224_> Open           ${MODINSTALL10v2}/modlib/mnch1.lib
+openf___224_> Open           ${MODINSTALL10v2}/modlib/mnch2.lib
+openf___224_> Open           ${MODINSTALL10v2}/modlib/mnch3.lib
+openf___224_> Open           ${MODINSTALL10v2}/modlib/xs4.mat
+rdrrwgh_268_> Number of residue types:       21
+alignment__W> The class 'alignment' is deprecated; use 'Alignment' instead
+model______W> The class 'model' is deprecated; use 'Model' instead
+openf___224_> Open           ../../structures/A6NFU0.A.pdb
+
+Dynamically allocated memory at amaxcoordinates [B,KiB,MiB]:       266204     259.965     0.254
+
+Dynamically allocated memory at    amaxsequence [B,KiB,MiB]:       266280     260.039     0.254
+
+Dynamically allocated memory at amaxcoordinates [B,KiB,MiB]:       266451     260.206     0.254
+
+Dynamically allocated memory at amaxcoordinates [B,KiB,MiB]:       267301     261.036     0.255
+
+Dynamically allocated memory at amaxcoordinates [B,KiB,MiB]:       268559     262.265     0.256
+
+Dynamically allocated memory at amaxcoordinates [B,KiB,MiB]:       270463     264.124     0.258
+
+Dynamically allocated memory at    amaxsequence [B,KiB,MiB]:       270503     264.163     0.258
+
+Dynamically allocated memory at amaxcoordinates [B,KiB,MiB]:       270593     264.251     0.258
+
+Dynamically allocated memory at amaxcoordinates [B,KiB,MiB]:       273449     267.040     0.261
+
+Dynamically allocated memory at    amaxsequence [B,KiB,MiB]:       273509     267.099     0.261
+
+Dynamically allocated memory at amaxcoordinates [B,KiB,MiB]:       273644     267.230     0.261
+
+Dynamically allocated memory at amaxcoordinates [B,KiB,MiB]:       277928     271.414     0.265
+
+Dynamically allocated memory at    amaxsequence [B,KiB,MiB]:       278016     271.500     0.265
+
+Dynamically allocated memory at amaxcoordinates [B,KiB,MiB]:       278214     271.693     0.265
+
+Dynamically allocated memory at amaxcoordinates [B,KiB,MiB]:       284640     277.969     0.271
+
+Dynamically allocated memory at    amaxsequence [B,KiB,MiB]:       284772     278.098     0.272
+
+Dynamically allocated memory at amaxcoordinates [B,KiB,MiB]:       285069     278.388     0.272
+
+Dynamically allocated memory at amaxcoordinates [B,KiB,MiB]:       294691     287.784     0.281
+
+Dynamically allocated memory at    amaxsequence [B,KiB,MiB]:       294891     287.979     0.281
+
+Dynamically allocated memory at amaxcoordinates [B,KiB,MiB]:       295341     288.419     0.282
+
+Dynamically allocated memory at amaxcoordinates [B,KiB,MiB]:       309791     302.530     0.295
+
+Dynamically allocated memory at       amaxmodel [B,KiB,MiB]:       412783     403.108     0.394
+read_mo_297_> Segments, residues, atoms:        1      107      864
+read_mo_298_> Segment:        1  36:A  142:A      864
+
+Dynamically allocated memory at   amaxalignment [B,KiB,MiB]:       415857     406.110     0.397
+
+Dynamically allocated memory at   amaxstructure [B,KiB,MiB]:       478736     467.516     0.457
+openf___224_> Open           ../../structures/3BIK.B.pdb
+
+Dynamically allocated memory at       amaxmodel [B,KiB,MiB]:       478736     467.516     0.457
+read_mo_297_> Segments, residues, atoms:        1      116      920
+read_mo_298_> Segment:        1  33:B  148:B      920
+
+Dynamically allocated memory at   amaxalignment [B,KiB,MiB]:       480609     469.345     0.458
+
+Dynamically allocated memory at   amaxstructure [B,KiB,MiB]:       548209     535.360     0.523
+align___276_> 'align_block' changed to 1.
+openf___224_> Open           $(LIB)/as1.sim.mat
+rdrrwgh_268_> Number of residue types:       20
+
+Dynamically allocated memory at   amaxalignment [B,KiB,MiB]:       548247     535.397     0.523
+
+Pairwise dynamic programming alignment (ALIGN):
+  Residue-residue metric   : $(LIB)/as1.sim.mat
+  Diagonal                 :          100
+  Overhang                 :            0
+  Local alignment          :            F
+  MATRIX_OFFSET (local aln):       0.0000
+  N_SUBOPT                 :            0
+  SUBOPT_OFFSET            :       0.0000
+  Alignment block          :            1
+  Gap introduction penalty :    -600.0000
+  Gap extension penalty    :    -400.0000
+  Break-break bonus        :   10000.0000
+  Length of alignment      :          117
+  Score                    :   47659.0000
+
+Dynamically allocated memory at   amaxalignment [B,KiB,MiB]:       548817     535.954     0.523
+inialig_318_> I,NEQVCUT,NEQV,RMSCUT,RMS,RMSROT:        1       90       91        2.9950        3.1131        0.6575
+
+Dynamically allocated memory at   amaxalignment [B,KiB,MiB]:       548855     535.991     0.523
+inialig_318_> I,NEQVCUT,NEQV,RMSCUT,RMS,RMSROT:        2       90       90        2.9375        2.9375        0.0070
+inialig_318_> I,NEQVCUT,NEQV,RMSCUT,RMS,RMSROT:        3       89       90        2.6803        2.7975        0.0295
+inialig_318_> I,NEQVCUT,NEQV,RMSCUT,RMS,RMSROT:        4       90       91        2.4733        2.6051        0.0138
+inialig_318_> I,NEQVCUT,NEQV,RMSCUT,RMS,RMSROT:        5       90       90        2.4665        2.4665        0.0150
+inialig_318_> I,NEQVCUT,NEQV,RMSCUT,RMS,RMSROT:        6       90       90        2.4665        2.4665        0.0033
+inialig_318_> I,NEQVCUT,NEQV,RMSCUT,RMS,RMSROT:        7       90       90        2.4665        2.4665        0.0000
+
+
+Least-squares dynamic programming alignment: 
+
+     FIT_ATOMS atoms for alignment    : CA
+     Numb of residues/atoms in STR1   :       107      864
+     Numb of residues/atoms in STR2   :       116      920
+     Maximal distance for equivalence :    8.0000
+     Gap introduction penalty         :    0.0000
+     Gap extension penalty            :    4.0000
+     Alignment score                  :     356.5837
+     Numb of aligned residues         :        90
+     Numb of aligned atoms            :        90       90
+     Numb of aligned atom-atom distanc:      4002     4005
+     RMS after superposition          :    2.4665   2.4665
+     DRMS                             :    1.9031   1.9203
+
+
+
+Dynamically allocated memory at   amaxalignment [B,KiB,MiB]:       550620     537.715     0.525
+
+Dynamically allocated memory at   amaxstructure [B,KiB,MiB]:       596783     582.796     0.569
+# Sequence alignment of the structurally conserved regions
+# [average distance and standard deviation are with respect
+#  to the framework (i.e., average structure)]
+#
+#  N av ds st dv   A6NFU0 3BIK.B 
+# ===============================
+   1 3.898 0.000   F  38  Y  38  
+# ===============================
+   2 0.535 0.000   E  39  A  40  
+   3 0.522 0.000   N  40  W  41  
+   4 0.425 0.000   A  41  L  42  
+   5 0.446 0.000   A  42  T  43  
+   6 0.535 0.000   Y  43  V  44  
+   7 0.491 0.000   L  44  S  45  
+   8 0.534 0.000   A  45  E  46  
+   9 0.537 0.000   D  46  G  47  
+  10 0.367 0.000   M  47  A  48  
+  11 0.536 0.000   S  48  N  49  
+  12 1.025 0.000   F  49  A  50  
+  13 0.717 0.000   E  50  T  51  
+  14 0.430 0.000   L  51  F  52  
+  15 0.468 0.000   P  52  T  53  
+  16 0.738 0.000 * C  53  C  54  
+# ===============================
+  17 1.763 0.000   C  55  S  55  
+  18 0.943 0.000   K  56  L  56  
+  19 1.517 0.000   P  57  S  57  
+  20 1.352 0.000   E  58  N  58  
+# ===============================
+  21 2.072 0.000   V  60  W  59  
+  22 1.254 0.000   P  61  S  60  
+# ===============================
+  23 2.354 0.000   A  62  L  63  
+# ===============================
+  24 1.879 0.000   V  63  L  65  
+  25 1.420 0.000   V  64  N  66  
+  26 0.906 0.000 * W  65  W  67  
+  27 0.698 0.000   F  66  N  68  
+  28 0.684 0.000   Y  67  R  69  
+  29 0.827 0.000   Q  68  L  70  
+  30 1.662 0.000   K  69  S  71  
+  31 1.494 0.000   H  70  P  72  
+  32 2.894 0.000   L  71  S  73  
+  33 0.880 0.000   G  72  N  74  
+  34 1.307 0.000   S  73  Q  75  
+# ===============================
+  35 2.341 0.000   H  75  T  76  
+  36 0.988 0.000   T  76  E  77  
+  37 0.912 0.000 * K  77  K  78  
+  38 2.138 0.000   V  78  Q  79  
+  39 0.947 0.000   L  79  A  80  
+  40 0.712 0.000   T  80  A  81  
+  41 2.158 0.000   D  81  F  82  
+  42 1.595 0.000   F  82  S  83  
+  43 1.666 0.000   D  83  N  84  
+  44 2.014 0.000 * G  84  G  85  
+  45 1.283 0.000   R  85  L  86  
+  46 2.133 0.000   V  86  S  87  
+# ===============================
+  47 2.696 0.000   D  98  Q  91  
+# ===============================
+  48 1.197 0.000   L 100  D  92  
+  49 0.928 0.000   T 101  A  93  
+  50 0.536 0.000 * R 102  R  94  
+  51 0.982 0.000 * F 103  F  95  
+  52 0.836 0.000   S 104  Q  96  
+  53 0.553 0.000 * I 105  I  97  
+  54 0.535 0.000   R 106  I  98  
+  55 0.936 0.000   M 107  Q  99  
+# ===============================
+  56 0.567 0.000 * F 108  F 106  
+  57 0.555 0.000   S 109  H 107  
+  58 0.364 0.000   L 110  M 108  
+  59 0.750 0.000   L 111  N 109  
+  60 0.680 0.000   V 112  I 110  
+  61 0.477 0.000   F 113  L 111  
+  62 0.417 0.000   R 114  D 112  
+  63 0.463 0.000   A 115  T 113  
+  64 0.418 0.000   Q 116  R 114  
+  65 0.401 0.000   S 117  R 115  
+  66 0.393 0.000   E 118  N 116  
+  67 0.497 0.000 * D 119  D 117  
+  68 0.436 0.000 * S 120  S 118  
+  69 0.590 0.000 * G 121  G 119  
+  70 0.627 0.000   L 122  I 120  
+  71 0.647 0.000 * Y 123  Y 121  
+  72 0.359 0.000   F 124  L 122  
+  73 0.941 0.000 * C 125  C 123  
+  74 1.192 0.000 * G 126  G 124  
+  75 0.391 0.000   T 127  A 125  
+  76 0.842 0.000   R 128  I 126  
+# ===============================
+  77 2.123 0.000 * K 129  K 133  
+  78 1.699 0.000   G 130  I 134  
+  79 0.848 0.000   D 131  E 135  
+  80 0.333 0.000   Y 132  E 136  
+  81 1.167 0.000   F 133  S 137  
+  82 1.903 0.000   Y 134  P 138  
+  83 1.358 0.000   A 135  G 139  
+  84 0.521 0.000   Y 136  A 140  
+  85 0.397 0.000   D 137  E 141  
+  86 0.405 0.000   V 138  L 142  
+  87 0.445 0.000   D 139  V 143  
+  88 0.592 0.000   I 140  V 144  
+  89 0.811 0.000   Q 141  T 145  
+  90 1.486 0.000   N 142  E 146  
+# ===============================
+openf___224_> Open           3BIK.B-A6NFU0.A-str.ali
+
+Dynamically allocated memory at          finish [B,KiB,MiB]:       596783     582.796     0.569
+Starting time                                            : 2023/03/28 17:45:48
+Closing time                                             : 2023/03/28 17:45:48
+Total CPU time [seconds]                                 :       0.31

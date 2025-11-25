@@ -1,0 +1,1 @@
+A6NFU0.A  /home/steven/targetSelection/interfacePrediction_empty/zdockComplexes/A6NFU0.A/A6NFU0_3UDW/complex.771.pdb  64,66,72,73,74,75,76,77,78,82,128,129,130,132

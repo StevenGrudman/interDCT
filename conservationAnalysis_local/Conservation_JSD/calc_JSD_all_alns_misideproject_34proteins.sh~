@@ -1,0 +1,44 @@
+#!/bin/sh
+
+mi_projdir="/home/nelson/Desktop/Work/IgSF_Interface_Prediction/MI_SideProject/parameter_search"
+for pdb_id in `cat $mi_projdir/Protein_List_Used_Colon_Text`; do
+
+    query_pdb_id=`echo $pdb_id | sed 's/\./:/'`
+
+#    pdir="$mi_projdir/Output_Data-$pdb_id"
+    alndir="$mi_projdir/$pdb_id-Alignments"
+    jsd_outdir="$pdir/$pdb_id-all_aln_consscores_JSD"
+    mkdir -p $jsd_outdir
+
+    pdbdir="$mi_projdir/$pdb_id-Structures"
+    pdbsadir="$mi_projdir/PDB_SolAccessible/SA_gt5"
+
+    if [ "$pdb_id" == "1I8L.A" ] || [ "$pdb_id" == "2IF7.A" ] || [ "$pdb_id" == "3BIK.A" ] || [ "$pdb_id" == "3PV6.A" ] || [ "$pdb_id" == "4FRW.B" ] ; then
+	pdbfile=$pdbdir/$pdb_id.1IgFold.pdb
+	pdbsafile=$pdbsadir/$pdb_id.sa.1IgFold.pdb.sagt5
+    else
+	pdbfile=$pdbdir/$pdb_id.pdb
+	pdbsafile=$pdbsadir/$pdb_id.sa.pdb.sagt5
+    fi
+
+    for aln in `ls $alndir | sed 's/\.seqsonly\.tmp//g' | sort | uniq`; do
+	jsd_aln_outfile=$jsd_outdir/$aln.JSD
+	./score_conservation.py -g 0.999 -a $query_pdb_id $alndir/$aln | tail -n+5 > $jsd_aln_outfile
+
+	more $pdbfile | awk '{print $6}' | uniq > TMP1 
+	more $jsd_aln_outfile | awk '{print $3}' > TMP2 
+	jsd_resnos_outfile=$jsd_outdir/$aln.resnos.JSD
+	paste TMP1 TMP2 > $jsd_resnos_outfile
+	rm -f TMP1 
+	rm -f TMP2
+	echo "Wrote $jsd_resnos_outfile"
+
+	jsd_resnos_sa_outfile=$jsd_outdir/$aln.resnos.sagt5.JSD
+	rm -f $jsd_resnos_sa_outfile
+	for sa_res in `cat $pdbsafile | awk '{print $6}' | uniq`; do
+	    cat $jsd_resnos_outfile | awk '{if($1=='$sa_res') print $0}' >> $jsd_resnos_sa_outfile
+	done
+	echo "Wrote $jsd_resnos_sa_outfile"
+
+    done
+done

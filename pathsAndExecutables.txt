@@ -1,0 +1,11 @@
+modellerPath=/usr/bin
+modellerExecutable=mod10.2
+clustalwPath=/usr/bin
+clustalwExecutable=clustalw
+naccessPath=/home/steven/.local/bin/naccess2.1.1
+zdockPath=/home/steven/.local/bin/zdock3.0.2_linux_x64
+cdhitPath=/home/steven/.local/bin/cd-hit-v4.8.1-2019-0228
+psiblastPath=/home/steven/.local/bin/ncbi-blast-2.13.0+-src/c++/ReleaseMT/bin
+nr90=/home/steven/.local/databases/nr90/nr90
+python2Path=/usr/bin
+python2Exe=python2
